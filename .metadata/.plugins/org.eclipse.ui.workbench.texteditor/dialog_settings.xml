@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="java.lang.Class">
+		<item key="replaceBarOpen" value="false"/>
+		<list key="findhistory">
+			<item value="swagg"/>
+			<item value="confirm"/>
+			<item value="reserve"/>
+			<item value="RELEASE FAILED: Reservation not found"/>
+			<item value="Order savedOrder = repo.saveAndFlush(order);"/>
+			<item value="findById"/>
+			<item value="find"/>
+			<item value="openapi"/>
+			<item value="web"/>
+			<item value="security"/>
+		</list>
+	</section>
+</section>

@@ -1,0 +1,118 @@
+
+server:
+  port: 8089
+
+debug: true
+
+logging:
+  level:
+    org.springdoc: TRACE
+    org.springframework.boot.autoconfigure: DEBUG
+
+spring:
+  application:
+    name: ApiGateway
+
+  cloud:
+    gateway:
+      routes:
+
+        # Auth Swagger documentation
+        - id: auth-api-docs
+          uri: http://localhost:8081
+          predicates:
+            - Path=/auth/v3/api-docs
+          filters:
+            - RewritePath=/auth/v3/api-docs, /v3/api-docs
+
+        # Plant Swagger documentation
+        - id: plant-api-docs
+          uri: http://localhost:8082
+          predicates:
+            - Path=/plants/v3/api-docs
+          filters:
+            - RewritePath=/plants/v3/api-docs, /v3/api-docs
+
+        # Order Swagger documentation
+        - id: order-api-docs
+          uri: http://localhost:8083
+          predicates:
+            - Path=/orders/v3/api-docs
+          filters:
+            - RewritePath=/orders/v3/api-docs, /v3/api-docs
+
+        # Payment Swagger documentation
+        - id: payment-api-docs
+          uri: http://localhost:8084
+          predicates:
+            - Path=/payments/v3/api-docs
+          filters:
+            - RewritePath=/payments/v3/api-docs, /v3/api-docs
+
+        # Tracking Swagger documentation
+        - id: tracking-api-docs
+          uri: http://localhost:8085
+          predicates:
+            - Path=/tracking/v3/api-docs
+          filters:
+            - RewritePath=/tracking/v3/api-docs, /v3/api-docs
+
+        # Auth Service
+        - id: auth-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/auth/**
+
+        # Plant Service
+        - id: plant-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/plants/**
+
+        # Order Service
+        - id: order-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/orders/**
+
+        # Cart endpoints inside Order Service
+        - id: order-service-cart
+          uri: http://localhost:8083
+          predicates:
+            - Path=/cart/**
+
+        # Payment Service
+        - id: payment-service
+          uri: http://localhost:8084
+          predicates:
+            - Path=/payments/**
+
+        # Tracking Service
+        - id: tracking-service
+          uri: http://localhost:8085
+          predicates:
+            - Path=/tracking/**
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    urls:
+      - name: Auth Service
+        url: /auth/v3/api-docs
+
+      - name: Plant Service
+        url: /plants/v3/api-docs
+
+      - name: Order Service
+        url: /orders/v3/api-docs
+
+      - name: Payment Service
+        url: /payments/v3/api-docs
+
+      - name: Tracking Service
+        url: /tracking/v3/api-docs
