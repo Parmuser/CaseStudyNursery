@@ -8,9 +8,11 @@ import com.example.AichatBotService.Entity.ChatMessage;
 import com.example.AichatBotService.Entity.Conversation;
 import com.example.AichatBotService.Repository.ChatMessageRepository;
 import com.example.AichatBotService.Repository.ConversationRepository;
+import com.example.AichatBotService.dto.ChatHistoryResponse;
 import com.example.AichatBotService.dto.ChatRequest;
 import com.example.AichatBotService.dto.ChatResponse;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -86,4 +88,31 @@ public class ChatService {
                 reply
         );
     }
+
+@Transactional(readOnly = true)
+public ChatHistoryResponse getConversationHistory(String id) {
+
+    UUID conversationId = UUID.fromString(id);
+
+    conversationRepository.findById(conversationId)
+            .orElseThrow(() ->
+                    new IllegalArgumentException(
+                            "Conversation not found"));
+
+    List<ChatHistoryResponse.MessageDTO> messages =
+            chatMessageRepository
+                    .findByConversationIdOrderByCreatedAtAsc(
+                            conversationId)
+                    .stream()
+                    .map(message ->
+                            new ChatHistoryResponse.MessageDTO(
+                                    message.getRole(),
+                                    message.getContent()))
+                    .toList();
+
+    return new ChatHistoryResponse(
+            conversationId.toString(),
+            messages);
+}
+
 }
